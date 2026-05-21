@@ -1,0 +1,15 @@
+{
+  "device_name": "/dev/ttyUSB0",
+  "baudrate": 57600,
+  "yaw_id": 1,
+  "yaw_center": 2048,
+  "yaw_ratio": -0.9091,
+  "yaw_min": 275,
+  "yaw_max": 4250,
+  "pitch_id": 2,
+  "pitch_center": 2048,
+  "pitch_ratio": -1.0,
+  "pitch_min": 1625,
+  "pitch_max": 3025,
+  "resolution": 4096
+}
