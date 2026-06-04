@@ -51,7 +51,7 @@ class Twist2NeckController:
         """
         self.xr_client = xr_client
         self.tf = tf
-        
+
         self.yaw_id: int = yaw_id
         self.pitch_id: int = pitch_id
         self.yaw_center: int = yaw_center
@@ -65,9 +65,9 @@ class Twist2NeckController:
         self.connector: Connector = Connector(device_name, baudrate)
         self.yaw_motor: Motor = self.connector.createMotor(yaw_id)
         self.pitch_motor: Motor = self.connector.createMotor(pitch_id)
-        
+
         self.init_motors()
-        
+
     def init_motors(self):
         """Initialize motors."""
         print('Initializing motors')
@@ -85,7 +85,7 @@ class Twist2NeckController:
 
     def yawrad2int(self, yaw: float) -> int:
         """Map yaw angle to Dynamixel position."""
-        pos = cast(int, 
+        pos = cast(int,
             np.clip(
                 self.yaw_center + round(yaw * self.yaw_ratio * self.rad2int),
                 *self.yaw_range,
@@ -95,7 +95,7 @@ class Twist2NeckController:
 
     def pitchrad2int(self, pitch: float) -> int:
         """Map pitch angle to Dynamixel position."""
-        pos = cast(int, 
+        pos = cast(int,
             np.clip(
                 self.pitch_center + round(pitch * self.pitch_ratio * self.rad2int),
                 *self.pitch_range,
@@ -120,9 +120,9 @@ class Twist2NeckController:
             euler = cast(tuple[float, float, float, float], self.tf.euler_from_matrix(rot_matrix, "rzxy"))
             currentYaw = euler[2]
             currentPitch = euler[1]
-            
+
             return currentYaw, currentPitch
-            
+
         except Exception as e:
             print(f'Error fetching head orientation: {e}')
             return 0.0, 0.0  # Default values in case of error
@@ -171,7 +171,7 @@ class Twist2NeckController:
 
         self.yaw_motor.disableTorque()
         self.yaw_motor.LEDOff()
-        
+
         self.pitch_motor.disableTorque()
         self.pitch_motor.LEDOff()
 
@@ -185,4 +185,4 @@ class Twist2NeckController:
     def __del__(self):
         """Ensure resources are released when controller is deleted."""
         self.close()
-    
+
